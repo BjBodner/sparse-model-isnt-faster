@@ -1,0 +1,102 @@
+data: CIFAR-10 image-folder copy | train (20000, 32, 32, 3) test (10000, 32, 32, 3) | classes [2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000]
+seed 0: dense test acc 0.490  (64s)
+  unstructured s=0.00 removed=  0.0% acc no-FT 0.490 -> FT 0.494
+  structured   s=0.00 removed=  0.0% acc no-FT 0.490 -> FT 0.494
+  unstructured s=0.50 removed= 50.0% acc no-FT 0.486 -> FT 0.496
+  structured   s=0.50 removed= 56.2% acc no-FT 0.391 -> FT 0.497
+  unstructured s=0.70 removed= 70.0% acc no-FT 0.475 -> FT 0.504
+  structured   s=0.70 removed= 75.3% acc no-FT 0.304 -> FT 0.484
+  unstructured s=0.80 removed= 80.0% acc no-FT 0.445 -> FT 0.502
+  structured   s=0.80 removed= 84.0% acc no-FT 0.266 -> FT 0.483
+  unstructured s=0.90 removed= 90.0% acc no-FT 0.313 -> FT 0.498
+  structured   s=0.90 removed= 92.3% acc no-FT 0.184 -> FT 0.475
+  unstructured s=0.95 removed= 95.0% acc no-FT 0.186 -> FT 0.494
+  structured   s=0.95 removed= 96.2% acc no-FT 0.148 -> FT 0.445
+  unstructured s=0.98 removed= 98.0% acc no-FT 0.120 -> FT 0.444
+  structured   s=0.98 removed= 98.5% acc no-FT 0.109 -> FT 0.384
+  unstructured s=0.99 removed= 99.0% acc no-FT 0.106 -> FT 0.361
+  structured   s=0.99 removed= 99.3% acc no-FT 0.105 -> FT 0.324
+seed 1: dense test acc 0.486  (212s)
+  unstructured s=0.00 removed=  0.0% acc no-FT 0.486 -> FT 0.482
+  structured   s=0.00 removed=  0.0% acc no-FT 0.486 -> FT 0.482
+  unstructured s=0.50 removed= 50.0% acc no-FT 0.481 -> FT 0.499
+  structured   s=0.50 removed= 56.2% acc no-FT 0.407 -> FT 0.488
+  unstructured s=0.70 removed= 70.0% acc no-FT 0.465 -> FT 0.509
+  structured   s=0.70 removed= 75.3% acc no-FT 0.338 -> FT 0.488
+  unstructured s=0.80 removed= 80.0% acc no-FT 0.438 -> FT 0.509
+  structured   s=0.80 removed= 84.0% acc no-FT 0.271 -> FT 0.485
+  unstructured s=0.90 removed= 90.0% acc no-FT 0.324 -> FT 0.505
+  structured   s=0.90 removed= 92.3% acc no-FT 0.185 -> FT 0.477
+  unstructured s=0.95 removed= 95.0% acc no-FT 0.208 -> FT 0.496
+  structured   s=0.95 removed= 96.2% acc no-FT 0.143 -> FT 0.439
+  unstructured s=0.98 removed= 98.0% acc no-FT 0.129 -> FT 0.454
+  structured   s=0.98 removed= 98.5% acc no-FT 0.113 -> FT 0.393
+  unstructured s=0.99 removed= 99.0% acc no-FT 0.108 -> FT 0.387
+  structured   s=0.99 removed= 99.3% acc no-FT 0.116 -> FT 0.345
+seed 2: dense test acc 0.475  (362s)
+  unstructured s=0.00 removed=  0.0% acc no-FT 0.475 -> FT 0.478
+  structured   s=0.00 removed=  0.0% acc no-FT 0.475 -> FT 0.478
+  unstructured s=0.50 removed= 50.0% acc no-FT 0.472 -> FT 0.499
+  structured   s=0.50 removed= 56.2% acc no-FT 0.427 -> FT 0.488
+  unstructured s=0.70 removed= 70.0% acc no-FT 0.456 -> FT 0.499
+  structured   s=0.70 removed= 75.3% acc no-FT 0.349 -> FT 0.474
+  unstructured s=0.80 removed= 80.0% acc no-FT 0.411 -> FT 0.496
+  structured   s=0.80 removed= 84.0% acc no-FT 0.264 -> FT 0.482
+  unstructured s=0.90 removed= 90.0% acc no-FT 0.307 -> FT 0.492
+  structured   s=0.90 removed= 92.3% acc no-FT 0.194 -> FT 0.476
+  unstructured s=0.95 removed= 95.0% acc no-FT 0.212 -> FT 0.491
+  structured   s=0.95 removed= 96.2% acc no-FT 0.145 -> FT 0.438
+  unstructured s=0.98 removed= 98.0% acc no-FT 0.116 -> FT 0.445
+  structured   s=0.98 removed= 98.5% acc no-FT 0.115 -> FT 0.400
+  unstructured s=0.99 removed= 99.0% acc no-FT 0.109 -> FT 0.381
+  structured   s=0.99 removed= 99.3% acc no-FT 0.102 -> FT 0.330
+latency [unstructured mask (dense kernel)] s=0.00 b=1   0.817 ms speedup  1.01x [1.00, 1.03]
+latency [unstructured mask (dense kernel)] s=0.00 b=8   2.122 ms speedup  1.00x [0.99, 1.01]
+latency [unstructured CSR                ] s=0.00 b=1  13.623 ms speedup  0.07x [0.07, 0.07]
+latency [unstructured CSR                ] s=0.00 b=8   8.637 ms speedup  0.28x [0.27, 0.29]
+latency [structured (smaller dense)      ] s=0.00 b=1   0.909 ms speedup  1.00x [0.97, 1.04]
+latency [structured (smaller dense)      ] s=0.00 b=8   2.368 ms speedup  1.05x [0.99, 1.09]
+latency [unstructured mask (dense kernel)] s=0.50 b=1   0.823 ms speedup  1.11x [0.97, 1.15]
+latency [unstructured mask (dense kernel)] s=0.50 b=8   2.269 ms speedup  1.04x [0.98, 1.10]
+latency [unstructured CSR                ] s=0.50 b=1   6.871 ms speedup  0.13x [0.12, 0.13]
+latency [unstructured CSR                ] s=0.50 b=8   3.742 ms speedup  0.62x [0.52, 0.73]
+latency [structured (smaller dense)      ] s=0.50 b=1   0.384 ms speedup  2.18x [2.11, 2.29]
+latency [structured (smaller dense)      ] s=0.50 b=8   1.029 ms speedup  2.26x [2.17, 2.36]
+latency [unstructured mask (dense kernel)] s=0.70 b=1   0.908 ms speedup  0.99x [0.94, 1.04]
+latency [unstructured mask (dense kernel)] s=0.70 b=8   2.406 ms speedup  1.06x [0.97, 1.11]
+latency [unstructured CSR                ] s=0.70 b=1   2.646 ms speedup  0.35x [0.29, 0.36]
+latency [unstructured CSR                ] s=0.70 b=8   1.906 ms speedup  1.29x [1.09, 1.37]
+latency [structured (smaller dense)      ] s=0.70 b=1   0.255 ms speedup  3.58x [3.49, 3.68]
+latency [structured (smaller dense)      ] s=0.70 b=8   0.648 ms speedup  3.79x [3.65, 3.87]
+latency [unstructured mask (dense kernel)] s=0.80 b=1   0.912 ms speedup  1.02x [0.96, 1.05]
+latency [unstructured mask (dense kernel)] s=0.80 b=8   2.449 ms speedup  1.05x [0.96, 1.11]
+latency [unstructured CSR                ] s=0.80 b=1   1.810 ms speedup  0.50x [0.47, 0.54]
+latency [unstructured CSR                ] s=0.80 b=8   1.485 ms speedup  1.58x [1.42, 1.83]
+latency [structured (smaller dense)      ] s=0.80 b=1   0.174 ms speedup  5.25x [4.95, 5.71]
+latency [structured (smaller dense)      ] s=0.80 b=8   0.338 ms speedup  6.78x [6.39, 7.03]
+latency [unstructured mask (dense kernel)] s=0.90 b=1   0.804 ms speedup  1.02x [0.98, 1.10]
+latency [unstructured mask (dense kernel)] s=0.90 b=8   2.123 ms speedup  1.03x [0.93, 1.08]
+latency [unstructured CSR                ] s=0.90 b=1   0.902 ms speedup  1.04x [0.99, 1.09]
+latency [unstructured CSR                ] s=0.90 b=8   0.704 ms speedup  3.57x [3.33, 3.66]
+latency [structured (smaller dense)      ] s=0.90 b=1   0.044 ms speedup 19.32x [18.73, 19.57]
+latency [structured (smaller dense)      ] s=0.90 b=8   0.099 ms speedup 24.55x [23.03, 25.28]
+latency [unstructured mask (dense kernel)] s=0.95 b=1   0.892 ms speedup  0.99x [0.92, 1.05]
+latency [unstructured mask (dense kernel)] s=0.95 b=8   2.357 ms speedup  1.08x [0.95, 1.14]
+latency [unstructured CSR                ] s=0.95 b=1   0.454 ms speedup  1.90x [1.81, 2.00]
+latency [unstructured CSR                ] s=0.95 b=8   0.393 ms speedup  6.20x [5.94, 6.42]
+latency [structured (smaller dense)      ] s=0.95 b=1   0.032 ms speedup 29.97x [27.94, 31.10]
+latency [structured (smaller dense)      ] s=0.95 b=8   0.058 ms speedup 41.95x [41.06, 44.17]
+latency [unstructured mask (dense kernel)] s=0.98 b=1   0.812 ms speedup  1.01x [0.96, 1.05]
+latency [unstructured mask (dense kernel)] s=0.98 b=8   2.568 ms speedup  0.99x [0.92, 1.03]
+latency [unstructured CSR                ] s=0.98 b=1   0.145 ms speedup  6.57x [6.21, 7.29]
+latency [unstructured CSR                ] s=0.98 b=8   0.129 ms speedup 17.25x [16.54, 17.74]
+latency [structured (smaller dense)      ] s=0.98 b=1   0.027 ms speedup 34.22x [27.31, 39.25]
+latency [structured (smaller dense)      ] s=0.98 b=8   0.031 ms speedup 79.88x [74.60, 81.67]
+latency [unstructured mask (dense kernel)] s=0.99 b=1   0.892 ms speedup  0.99x [0.93, 1.03]
+latency [unstructured mask (dense kernel)] s=0.99 b=8   2.313 ms speedup  1.02x [0.93, 1.07]
+latency [unstructured CSR                ] s=0.99 b=1   0.072 ms speedup 11.83x [11.40, 12.11]
+latency [unstructured CSR                ] s=0.99 b=8   0.084 ms speedup 28.79x [27.84, 29.85]
+latency [structured (smaller dense)      ] s=0.99 b=1   0.021 ms speedup 41.24x [39.62, 43.28]
+latency [structured (smaller dense)      ] s=0.99 b=8   0.026 ms speedup 93.06x [90.44, 94.58]
+done in 477s
+RERUN_DONE

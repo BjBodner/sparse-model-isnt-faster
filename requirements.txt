@@ -1,0 +1,11 @@
+# Versions actually used: VM run torch 2.15.0, numpy 2.5.3, scipy 1.18.1;
+# laptop torch 2.14.1+cpu / 2.7.1+cu118 (GPU training), torchvision 0.29.1, numpy 2.4.6,
+# scipy 1.18.0, matplotlib 3.11.0, psutil 7.2.2, threadpoolctl 3.6.0
+torch>=2.4
+torchvision>=0.19
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.5
+threadpoolctl>=3.1
+psutil>=5.9
+pillow>=10

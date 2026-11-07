@@ -1,0 +1,50 @@
+=== Block sweep (01_latency_sweep): 3 blocks x batch {1, 8} ===
+threads=1: masks (incl. N:M) span 0.97x to 1.15x; 4 of 78 intervals exclude 1.0x
+threads=1: structured pruning at 50% gives 1.8x to 2.1x across the 6 panels
+threads=2: masks (incl. N:M) span 0.94x to 1.15x; 4 of 78 intervals exclude 1.0x
+threads=2: structured pruning at 50% gives 1.8x to 2.1x across the 6 panels
+CSR break-even per panel (1 thread):
+  mlp       batch 1: crossover 90%; CSR at 99% = 10.50x
+  mlp       batch 8: crossover 65%; CSR at 99% = 21.12x
+  attention batch 1: crossover 75%; CSR at 99% = 3.65x
+  attention batch 8: crossover 91%; CSR at 99% = 2.04x
+  conv      batch 1: crossover never; CSR at 99% = 0.70x
+  conv      batch 8: crossover never; CSR at 99% = 0.38x
+conv batch 1, 1 thread: im2col unfold + dense GEMM 4.4 ms vs the whole dense conv 2.1 ms
+
+=== Drift (masked configs, same math as dense) ===
+unpaired timing: 22 of 48 'significant'; paired timing: 1 of 48
+
+=== CSR crossover map (02_csr_crossover): 64 configurations ===
+CSR beat dense below 90% sparsity in 39 of 64
+PyTorch: crossover 59% to 94%, median 72%, never in 1
+SciPy: crossover 75% to 96%, median 90%, never in 0
+PyTorch, batch 1, 1 thread: 86% to 94%
+best CSR speedup anywhere at 50% sparsity: 0.77x
+best CSR speedup anywhere at 90% sparsity: 3.71x (~3.7x)
+PyTorch, largest matrix (4096 x 4096), 1 thread: batch 1 86%, batch 8 68%, batch 64 71%, batch 256 90%
+best CSR speedup anywhere at 99% sparsity: 38.28x
+
+=== Accuracy (03_accuracy_vs_sparsity), CIFAR-10 image-folder copy, mean +- std over seeds ===
+unstructured target   0% (removed 0%): 48.5% +- 0.7%  (n=3 seeds)
+unstructured target  50% (removed 50%): 49.8% +- 0.1%  (n=3 seeds)
+unstructured target  70% (removed 70%): 50.4% +- 0.4%  (n=3 seeds)
+unstructured target  80% (removed 80%): 50.2% +- 0.5%  (n=3 seeds)
+unstructured target  90% (removed 90%): 49.8% +- 0.5%  (n=3 seeds)
+unstructured target  95% (removed 95%): 49.4% +- 0.2%  (n=3 seeds)
+unstructured target  98% (removed 98%): 44.8% +- 0.5%  (n=3 seeds)
+unstructured target  99% (removed 99%): 37.6% +- 1.1%  (n=3 seeds)
+structured   target   0% (removed 0%): 48.5% +- 0.7%  (n=3 seeds)
+structured   target  50% (removed 56%): 49.1% +- 0.4%  (n=3 seeds)
+structured   target  70% (removed 75%): 48.2% +- 0.6%  (n=3 seeds)
+structured   target  80% (removed 84%): 48.3% +- 0.2%  (n=3 seeds)
+structured   target  90% (removed 92%): 47.6% +- 0.1%  (n=3 seeds)
+structured   target  95% (removed 96%): 44.1% +- 0.3%  (n=3 seeds)
+structured   target  98% (removed 99%): 39.2% +- 0.7%  (n=3 seeds)
+structured   target  99% (removed 99%): 33.3% +- 0.9%  (n=3 seeds)
+latency b=1 unstructured mask (dense kernel)   target 90% (removed 90%): 1x
+latency b=1 unstructured CSR                   target 90% (removed 90%): 1x
+latency b=1 structured (smaller dense)         target 90% (removed 92%): 19x
+latency b=1 unstructured mask (dense kernel)   target 99% (removed 99%): 1x
+latency b=1 unstructured CSR                   target 99% (removed 99%): 12x
+latency b=1 structured (smaller dense)         target 99% (removed 99%): 41x

@@ -1,0 +1,107 @@
+{
+ "env": {
+  "cpu": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+  "logical_cores_available": 16,
+  "os": "Windows 11",
+  "python": "3.12.10",
+  "numpy": "2.4.6",
+  "scipy": "1.18.0",
+  "torch": "2.14.1+cpu",
+  "mkl": true,
+  "mkldnn": true
+ },
+ "trials": 10,
+ "rows": [
+  {
+   "label": "masked 50%",
+   "removed": 0.5,
+   "base_median_ms": 31.9848,
+   "median_ms": 32.5864,
+   "ci_lo_ms": 29.5494,
+   "ci_hi_ms": 40.1562,
+   "speedup": 0.9815383104608058,
+   "speedup_lo": 0.8281506160311815,
+   "speedup_hi": 1.2538890895360673,
+   "reps": 1,
+   "trials": 10
+  },
+  {
+   "label": "masked 90%",
+   "removed": 0.9,
+   "base_median_ms": 44.8404,
+   "median_ms": 43.860299999999995,
+   "ci_lo_ms": 39.30329999999999,
+   "ci_hi_ms": 52.778549999999996,
+   "speedup": 1.0223459483861261,
+   "speedup_lo": 0.8618515476457766,
+   "speedup_hi": 1.1390043338668763,
+   "reps": 1,
+   "trials": 10
+  },
+  {
+   "label": "masked 98%",
+   "removed": 0.98,
+   "base_median_ms": 28.66075,
+   "median_ms": 30.89595,
+   "ci_lo_ms": 27.3455,
+   "ci_hi_ms": 34.20385,
+   "speedup": 0.9276539481712005,
+   "speedup_lo": 0.8450329748620675,
+   "speedup_hi": 1.1147919876733434,
+   "reps": 1,
+   "trials": 10
+  },
+  {
+   "label": "structured 25% of filters",
+   "removed": 0.2456226711007573,
+   "base_median_ms": 42.93095,
+   "median_ms": 31.7864,
+   "ci_lo_ms": 28.5796,
+   "ci_hi_ms": 37.45082499999992,
+   "speedup": 1.350607492512521,
+   "speedup_lo": 1.1170424190618655,
+   "speedup_hi": 1.4775553033521218,
+   "reps": 1,
+   "trials": 10
+  },
+  {
+   "label": "structured 50% of filters",
+   "removed": 0.4912453422015145,
+   "base_median_ms": 32.601749999999996,
+   "median_ms": 22.35465,
+   "ci_lo_ms": 19.70865,
+   "ci_hi_ms": 26.4314,
+   "speedup": 1.4583878521918257,
+   "speedup_lo": 1.2212898295209487,
+   "speedup_hi": 1.8169306184012066,
+   "reps": 1,
+   "trials": 10
+  },
+  {
+   "label": "structured 75% of filters",
+   "removed": 0.7368680133022718,
+   "base_median_ms": 32.3384,
+   "median_ms": 13.4436,
+   "ci_lo_ms": 13.04335,
+   "ci_hi_ms": 13.95265,
+   "speedup": 2.4054866256062364,
+   "speedup_lo": 2.3033425008367168,
+   "speedup_hi": 2.555208780936442,
+   "reps": 1,
+   "trials": 10
+  },
+  {
+   "label": "structured 90% of filters",
+   "removed": 0.884251918927118,
+   "base_median_ms": 40.012,
+   "median_ms": 12.37745,
+   "ci_lo_ms": 10.572700000000001,
+   "ci_hi_ms": 15.25355,
+   "speedup": 3.2326529293190442,
+   "speedup_lo": 2.5098870526532973,
+   "speedup_hi": 3.933775094873862,
+   "reps": 1,
+   "trials": 10
+  }
+ ]
+}

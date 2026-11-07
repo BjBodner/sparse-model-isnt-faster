@@ -1,0 +1,115 @@
+{
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cores_available": 2,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "torch": "2.15.0+cu132",
+  "mkl": true,
+  "mkldnn": true
+}
+[t=1] N=  512 batch=   1 torch_csr dense    0.020 ms | speedup @50%  0.09x @90%  0.59x @99%   2.19x | crossover 94.2%
+[t=1] N=  512 batch=   1 scipy_csr dense    0.020 ms | speedup @50%  0.23x @90%  1.09x @99%   4.66x | crossover 87.9%
+[t=1] N=  512 batch=   8 torch_csr dense    0.094 ms | speedup @50%  0.67x @90%  3.49x @99%  10.91x | crossover 59.6%
+[t=1] N=  512 batch=   8 scipy_csr dense    0.094 ms | speedup @50%  0.26x @90%  1.43x @99%   9.77x | crossover 84.4%
+[t=1] N=  512 batch=  64 torch_csr dense    0.260 ms | speedup @50%  0.55x @90%  2.77x @99%  12.29x | crossover 71.1%
+[t=1] N=  512 batch=  64 scipy_csr dense    0.260 ms | speedup @50%  0.19x @90%  0.98x @99%   7.47x | crossover 90.1%
+[t=1] N=  512 batch= 256 torch_csr dense    1.093 ms | speedup @50%  0.56x @90%  2.30x @99%  10.97x | crossover 71.7%
+[t=1] N=  512 batch= 256 scipy_csr dense    1.093 ms | speedup @50%  0.23x @90%  1.07x @99%   9.03x | crossover 88.6%
+[t=1] N= 1024 batch=   1 torch_csr dense    0.193 ms | speedup @50%  0.18x @90%  1.35x @99%  11.96x | crossover 85.9%
+[t=1] N= 1024 batch=   1 scipy_csr dense    0.193 ms | speedup @50%  0.40x @90%  3.62x @99%  17.38x | crossover 74.8%
+[t=1] N= 1024 batch=   8 torch_csr dense    0.393 ms | speedup @50%  0.55x @90%  3.71x @99%  25.85x | crossover 70.8%
+[t=1] N= 1024 batch=   8 scipy_csr dense    0.393 ms | speedup @50%  0.27x @90%  1.58x @99%  11.97x | crossover 83.3%
+[t=1] N= 1024 batch=  64 torch_csr dense    1.110 ms | speedup @50%  0.58x @90%  2.56x @99%  18.92x | crossover 71.3%
+[t=1] N= 1024 batch=  64 scipy_csr dense    1.110 ms | speedup @50%  0.21x @90%  0.92x @99%   9.01x | crossover 90.4%
+[t=1] N= 1024 batch= 256 torch_csr dense    4.338 ms | speedup @50%  0.50x @90%  2.42x @99%  11.39x | crossover 73.3%
+[t=1] N= 1024 batch= 256 scipy_csr dense    4.338 ms | speedup @50%  0.22x @90%  0.99x @99%   7.99x | crossover 90.1%
+[t=1] N= 2048 batch=   1 torch_csr dense    0.727 ms | speedup @50%  0.12x @90%  0.94x @99%  16.96x | crossover 90.3%
+[t=1] N= 2048 batch=   1 scipy_csr dense    0.727 ms | speedup @50%  0.35x @90%  2.14x @99%  20.52x | crossover 79.8%
+[t=1] N= 2048 batch=   8 torch_csr dense    1.862 ms | speedup @50%  0.59x @90%  3.24x @99%  38.28x | crossover 64.3%
+[t=1] N= 2048 batch=   8 scipy_csr dense    1.862 ms | speedup @50%  0.31x @90%  1.65x @99%  15.95x | crossover 82.1%
+[t=1] N= 2048 batch=  64 torch_csr dense    4.590 ms | speedup @50%  0.55x @90%  2.56x @99%  16.04x | crossover 72.3%
+[t=1] N= 2048 batch=  64 scipy_csr dense    4.590 ms | speedup @50%  0.22x @90%  1.01x @99%   9.34x | crossover 89.8%
+[t=1] N= 2048 batch= 256 torch_csr dense   17.651 ms | speedup @50%  0.33x @90%  1.83x @99%  12.64x | crossover 80.9%
+[t=1] N= 2048 batch= 256 scipy_csr dense   17.651 ms | speedup @50%  0.19x @90%  0.91x @99%   7.24x | crossover 90.6%
+[t=1] N= 4096 batch=   1 torch_csr dense    5.071 ms | speedup @50%  0.20x @90%  1.37x @99%  17.08x | crossover 85.8%
+[t=1] N= 4096 batch=   1 scipy_csr dense    5.071 ms | speedup @50%  0.40x @90%  2.27x @99%  35.02x | crossover 76.6%
+[t=1] N= 4096 batch=   8 torch_csr dense    9.473 ms | speedup @50%  0.58x @90%  3.39x @99%  33.37x | crossover 68.4%
+[t=1] N= 4096 batch=   8 scipy_csr dense    9.473 ms | speedup @50%  0.44x @90%  2.18x @99%  21.34x | crossover 78.3%
+[t=1] N= 4096 batch=  64 torch_csr dense   20.178 ms | speedup @50%  0.56x @90%  2.57x @99%  19.75x | crossover 71.4%
+[t=1] N= 4096 batch=  64 scipy_csr dense   20.178 ms | speedup @50%  0.23x @90%  1.05x @99%   9.24x | crossover 89.0%
+[t=1] N= 4096 batch= 256 torch_csr dense   69.507 ms | speedup @50%  0.14x @90%  0.95x @99%   9.61x | crossover 90.2%
+[t=1] N= 4096 batch= 256 scipy_csr dense   69.507 ms | speedup @50%  0.11x @90%  0.55x @99%   5.24x | crossover 94.3%
+[t=2] N=  512 batch=   1 torch_csr dense    0.013 ms | speedup @50%  0.13x @90%  0.27x @99%   0.95x | crossover  never
+[t=2] N=  512 batch=   1 scipy_csr dense    0.013 ms | speedup @50%  0.17x @90%  0.73x @99%   3.32x | crossover 93.0%
+[t=2] N=  512 batch=   8 torch_csr dense    0.050 ms | speedup @50%  0.77x @90%  1.04x @99%   3.40x | crossover 61.6%
+[t=2] N=  512 batch=   8 scipy_csr dense    0.050 ms | speedup @50%  0.15x @90%  0.77x @99%   5.53x | crossover 91.8%
+[t=2] N=  512 batch=  64 torch_csr dense    0.195 ms | speedup @50%  0.77x @90%  2.24x @99%   4.83x | crossover 59.4%
+[t=2] N=  512 batch=  64 scipy_csr dense    0.195 ms | speedup @50%  0.15x @90%  0.73x @99%   5.72x | crossover 91.8%
+[t=2] N=  512 batch= 256 torch_csr dense    0.565 ms | speedup @50%  0.53x @90%  2.17x @99%  10.35x | crossover 72.9%
+[t=2] N=  512 batch= 256 scipy_csr dense    0.565 ms | speedup @50%  0.11x @90%  0.56x @99%   4.60x | crossover 94.6%
+[t=2] N= 1024 batch=   1 torch_csr dense    0.065 ms | speedup @50%  0.12x @90%  0.88x @99%   2.43x | crossover 90.8%
+[t=2] N= 1024 batch=   1 scipy_csr dense    0.065 ms | speedup @50%  0.15x @90%  1.27x @99%   6.58x | crossover 86.7%
+[t=2] N= 1024 batch=   8 torch_csr dense    0.226 ms | speedup @50%  0.53x @90%  3.57x @99%   8.40x | crossover 67.1%
+[t=2] N= 1024 batch=   8 scipy_csr dense    0.226 ms | speedup @50%  0.16x @90%  0.82x @99%   7.11x | crossover 90.9%
+[t=2] N= 1024 batch=  64 torch_csr dense    0.764 ms | speedup @50%  0.73x @90%  3.47x @99%  13.32x | crossover 63.6%
+[t=2] N= 1024 batch=  64 scipy_csr dense    0.764 ms | speedup @50%  0.14x @90%  0.71x @99%   5.90x | crossover 91.7%
+[t=2] N= 1024 batch= 256 torch_csr dense    2.257 ms | speedup @50%  0.55x @90%  2.40x @99%  11.42x | crossover 73.0%
+[t=2] N= 1024 batch= 256 scipy_csr dense    2.257 ms | speedup @50%  0.12x @90%  0.56x @99%   4.22x | crossover 94.5%
+[t=2] N= 2048 batch=   1 torch_csr dense    0.400 ms | speedup @50%  0.13x @90%  0.90x @99%  10.97x | crossover 90.3%
+[t=2] N= 2048 batch=   1 scipy_csr dense    0.400 ms | speedup @50%  0.15x @90%  1.11x @99%  12.04x | crossover 88.0%
+[t=2] N= 2048 batch=   8 torch_csr dense    0.916 ms | speedup @50%  0.58x @90%  2.99x @99%  24.04x | crossover 67.4%
+[t=2] N= 2048 batch=   8 scipy_csr dense    0.916 ms | speedup @50%  0.16x @90%  0.82x @99%   8.77x | crossover 91.2%
+[t=2] N= 2048 batch=  64 torch_csr dense    3.119 ms | speedup @50%  0.63x @90%  3.18x @99%  22.53x | crossover 61.7%
+[t=2] N= 2048 batch=  64 scipy_csr dense    3.119 ms | speedup @50%  0.16x @90%  0.67x @99%   7.79x | crossover 92.6%
+[t=2] N= 2048 batch= 256 torch_csr dense    9.408 ms | speedup @50%  0.35x @90%  1.77x @99%  11.47x | crossover 80.9%
+[t=2] N= 2048 batch= 256 scipy_csr dense    9.408 ms | speedup @50%  0.10x @90%  0.60x @99%   3.99x | crossover 95.3%
+[t=2] N= 4096 batch=   1 torch_csr dense    1.751 ms | speedup @50%  0.14x @90%  0.95x @99%  11.26x | crossover 90.3%
+[t=2] N= 4096 batch=   1 scipy_csr dense    1.751 ms | speedup @50%  0.15x @90%  1.03x @99%  14.55x | crossover 89.5%
+[t=2] N= 4096 batch=   8 torch_csr dense    4.385 ms | speedup @50%  0.52x @90%  2.74x @99%  25.85x | crossover 73.4%
+[t=2] N= 4096 batch=   8 scipy_csr dense    4.385 ms | speedup @50%  0.21x @90%  0.95x @99%  10.38x | crossover 90.3%
+[t=2] N= 4096 batch=  64 torch_csr dense   12.886 ms | speedup @50%  0.70x @90%  3.21x @99%  23.41x | crossover 64.1%
+[t=2] N= 4096 batch=  64 scipy_csr dense   12.886 ms | speedup @50%  0.16x @90%  0.70x @99%   6.02x | crossover 92.3%
+[t=2] N= 4096 batch= 256 torch_csr dense   36.729 ms | speedup @50%  0.18x @90%  1.06x @99%  10.93x | crossover 88.9%
+[t=2] N= 4096 batch= 256 scipy_csr dense   36.729 ms | speedup @50%  0.07x @90%  0.31x @99%   2.72x | crossover 96.4%
+
+FALSIFIER: 39 of 64 configs cross below 90% sparsity
+  N=512 batch=1 threads=1 scipy_csr crossover 87.9%
+  N=512 batch=8 threads=1 torch_csr crossover 59.6%
+  N=512 batch=8 threads=1 scipy_csr crossover 84.4%
+  N=512 batch=64 threads=1 torch_csr crossover 71.1%
+  N=512 batch=256 threads=1 torch_csr crossover 71.7%
+  N=512 batch=256 threads=1 scipy_csr crossover 88.6%
+  N=1024 batch=1 threads=1 torch_csr crossover 85.9%
+  N=1024 batch=1 threads=1 scipy_csr crossover 74.8%
+  N=1024 batch=8 threads=1 torch_csr crossover 70.8%
+  N=1024 batch=8 threads=1 scipy_csr crossover 83.3%
+  N=1024 batch=64 threads=1 torch_csr crossover 71.3%
+  N=1024 batch=256 threads=1 torch_csr crossover 73.3%
+  N=2048 batch=1 threads=1 scipy_csr crossover 79.8%
+  N=2048 batch=8 threads=1 torch_csr crossover 64.3%
+  N=2048 batch=8 threads=1 scipy_csr crossover 82.1%
+  N=2048 batch=64 threads=1 torch_csr crossover 72.3%
+  N=2048 batch=64 threads=1 scipy_csr crossover 89.8%
+  N=2048 batch=256 threads=1 torch_csr crossover 80.9%
+  N=4096 batch=1 threads=1 torch_csr crossover 85.8%
+  N=4096 batch=1 threads=1 scipy_csr crossover 76.6%
+  N=4096 batch=8 threads=1 torch_csr crossover 68.4%
+  N=4096 batch=8 threads=1 scipy_csr crossover 78.3%
+  N=4096 batch=64 threads=1 torch_csr crossover 71.4%
+  N=4096 batch=64 threads=1 scipy_csr crossover 89.0%
+  N=512 batch=8 threads=2 torch_csr crossover 61.6%
+  N=512 batch=64 threads=2 torch_csr crossover 59.4%
+  N=512 batch=256 threads=2 torch_csr crossover 72.9%
+  N=1024 batch=1 threads=2 scipy_csr crossover 86.7%
+  N=1024 batch=8 threads=2 torch_csr crossover 67.1%
+  N=1024 batch=64 threads=2 torch_csr crossover 63.6%
+  N=1024 batch=256 threads=2 torch_csr crossover 73.0%
+  N=2048 batch=1 threads=2 scipy_csr crossover 88.0%
+  N=2048 batch=8 threads=2 torch_csr crossover 67.4%
+  N=2048 batch=64 threads=2 torch_csr crossover 61.7%
+  N=2048 batch=256 threads=2 torch_csr crossover 80.9%
+  N=4096 batch=1 threads=2 scipy_csr crossover 89.5%
+  N=4096 batch=8 threads=2 torch_csr crossover 73.4%
+  N=4096 batch=64 threads=2 torch_csr crossover 64.1%
+  N=4096 batch=256 threads=2 torch_csr crossover 88.9%

@@ -1,0 +1,5 @@
+# GeForce GTX 1650 Ti with Max-Q Design, torch 2.7.1+cu118, 2026-11-06, run alone on the GPU
+fp32 NCHW: 334 ms/step -> 766 img/s
+fp16 NCHW: 1317 ms/step -> 194 img/s
+fp16 NHWC: 2729 ms/step -> 94 img/s
+fp32 NHWC: 1962 ms/step -> 130 img/s

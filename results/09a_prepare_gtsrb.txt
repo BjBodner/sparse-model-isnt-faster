@@ -1,0 +1,2 @@
+train (26640, 32, 32, 3) (888 tracks), test (12630, 32, 32, 3), 43 classes, images per class 150 to 1500
+wrote C:/Users/user/OneDrive/Medium/new_posts/your-sparse-model-isnt-faster/data/gtsrb\gtsrb32.npz
