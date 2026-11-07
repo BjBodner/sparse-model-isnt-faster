@@ -1,0 +1,35 @@
+=== GTSRB, ResNet-18, 3 seeds, 20 epochs + 3-epoch fine-tune for every arm ===
+dense (before the extra epochs): 97.82% +- 0.06%  (seeds: 97.89, 97.75, 97.81)
+control      level   0% removed  0.0% of weights: 97.79% +- 0.11% after fine-tune (before fine-tune 97.8%)
+unstructured level  50% removed 50.0% of weights: 97.75% +- 0.06% after fine-tune (before fine-tune 97.0%)
+unstructured level  80% removed 80.0% of weights: 97.60% +- 0.05% after fine-tune (before fine-tune 23.2%)
+unstructured level  90% removed 90.0% of weights: 97.17% +- 0.06% after fine-tune (before fine-tune 7.4%)
+unstructured level  95% removed 95.0% of weights: 96.26% +- 0.24% after fine-tune (before fine-tune 5.2%)
+unstructured level  98% removed 98.0% of weights: 77.02% +- 2.18% after fine-tune (before fine-tune 4.8%)
+structured   level  25% removed 24.6% of weights: 97.38% +- 0.09% after fine-tune (before fine-tune 67.7%)
+structured   level  50% removed 49.1% of weights: 97.28% +- 0.08% after fine-tune (before fine-tune 14.2%)
+structured   level  75% removed 73.7% of weights: 97.03% +- 0.34% after fine-tune (before fine-tune 6.1%)
+structured   level  90% removed 88.4% of weights: 96.18% +- 0.04% after fine-tune (before fine-tune 5.5%)
+control mean 97.79%
+  unstructured  50%: -0.03 points vs control
+  unstructured  80%: -0.18 points vs control
+  unstructured  90%: -0.62 points vs control
+  unstructured  95%: -1.53 points vs control
+  unstructured  98%: -20.77 points vs control
+  structured    25%: -0.41 points vs control
+  structured    50%: -0.51 points vs control
+  structured    75%: -0.75 points vs control
+  structured    90%: -1.60 points vs control
+
+=== CPU latency, batch 1, 32x32, 1 thread (Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz) ===
+dense ResNet-18: 69.2 ms per sign (median of the paired baselines)
+masked 50%                   0.96x [95% CI 0.91, 1.02] -> 72.3 ms
+masked 80%                   0.94x [95% CI 0.90, 1.00] -> 73.7 ms
+masked 90%                   1.01x [95% CI 0.96, 1.06] -> 68.7 ms
+masked 95%                   0.97x [95% CI 0.93, 1.02] -> 71.7 ms
+masked 98%                   0.97x [95% CI 0.92, 1.02] -> 71.6 ms
+structured 25% of filters    1.19x [95% CI 1.09, 1.25] -> 58.1 ms
+structured 50% of filters    1.51x [95% CI 1.33, 1.62] -> 45.7 ms
+structured 75% of filters    2.35x [95% CI 2.08, 2.59] -> 29.5 ms
+structured 90% of filters    3.48x [95% CI 3.27, 3.76] -> 19.9 ms
+wrote images/gtsrb_accuracy_vs_latency.png

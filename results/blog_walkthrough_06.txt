@@ -1,0 +1,3 @@
+saved size: dense 18.9 MB | pruned 37.8 MB
+pruned, hooks still on: 0.21x  [95% CI 0.19, 0.25]
+after prune.remove:     1.14x  [95% CI 0.89, 1.45]  saved size 18.9 MB

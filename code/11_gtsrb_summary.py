@@ -76,30 +76,44 @@ for method in ("unstructured", "structured"):
                 label={"unstructured": "unstructured (zero the smallest weights)",
                        "structured": "structured (delete whole filters)"}[method])
 a1.axhline(ctrl, color=COL["control"], ls="--", lw=1.2)
-a1.text(2, ctrl + 0.15, "unpruned, same fine-tune", color=COL["control"], fontsize=9, va="bottom")
+a1.text(26, ctrl + 0.08, "unpruned, same fine-tune", color=COL["control"], fontsize=9, va="bottom")
 a1.set_xlabel("Weights removed (%)")
 a1.set_ylabel("Test accuracy (%), mean +/- std, 3 seeds")
 a1.set_title("What pruning costs on GTSRB", fontsize=11)
 a1.grid(True, lw=0.6)
-a1.legend(fontsize=9, loc="lower left")
+a1.legend(fontsize=9, loc="center left", bbox_to_anchor=(0.0, 0.36))
 
+# Speedup, not milliseconds: the laptop's clock speed varied between runs, the paired ratios don't.
 for method in ("unstructured", "structured"):
     keys = sorted(k for k in table if k[0] == method and k in speed)
-    xs = [base_ms] + [base_ms / speed[k]["speedup"] for k in keys]
+    xs = [1.0] + [speed[k]["speedup"] for k in keys]
     ys = [ctrl] + [table[k][0] for k in keys]
     a2.plot(xs, ys, "o-", lw=2, color=COL[method],
             label={"unstructured": "unstructured mask (dense kernel)",
                    "structured": "structured (smaller dense net)"}[method])
-a2.plot([base_ms], [ctrl], "o", ms=9, color=COL["control"], zorder=5, label="unpruned")
-a2.set_xscale("log")
-a2.set_xlabel("CPU latency per sign, batch 1, 1 thread (ms, log scale)")
+a2.plot([1.0], [ctrl], "o", ms=9, color=COL["control"], zorder=5, label="unpruned")
+a2.set_xscale("log", base=2)
+a2.set_xticks([1, 1.5, 2, 3, 4], ["1x", "1.5x", "2x", "3x", "4x"])
+a2.minorticks_off()
+a2.set_xlim(0.85, 4.3)
+a2.set_xlabel("CPU speedup vs unpruned, batch 1, 1 thread (log scale)")
 a2.set_ylabel("Test accuracy (%)")
-a2.set_title("What pruning buys you (up and to the LEFT is better)", fontsize=11)
+a2.set_title("What pruning buys you (up and to the RIGHT is better)", fontsize=11)
 a2.grid(True, which="both", lw=0.6)
-a2.legend(fontsize=9, loc="lower left")
-lo = min(v[0] - v[1] for v in table.values())
+a2.legend(fontsize=9, loc="upper right")
+YLO, YHI = 95.0, 98.6                  # zoomed: the interesting gaps are tenths of a point
 for ax in (a1, a2):
-    ax.set_ylim(lo - 1.0, max(v[0] for v in table.values()) + 1.2)
+    ax.set_ylim(YLO, YHI)
+worst = min((k for k in table if k[0] == "unstructured"), key=lambda k: table[k][0])
+wacc, wrem = table[worst][0], table[worst][2] * 100
+a1.annotate(f"{wrem:.0f}% removed: {wacc:.1f}%\n(off the chart)", xy=(wrem, YLO), xytext=(56, 95.25),
+            color=COL["unstructured"], fontsize=9, va="bottom", ha="center",
+            arrowprops=dict(arrowstyle="->", color=COL["unstructured"], lw=1))
+if worst in speed:
+    a2.annotate(f"{wrem:.0f}% zeros: {wacc:.1f}%,\nstill {speed[worst]['speedup']:.2f}x (off the chart)",
+                xy=(speed[worst]["speedup"], YLO), xytext=(1.1, 95.25), color=COL["unstructured"],
+                fontsize=9, va="bottom", ha="left",
+                arrowprops=dict(arrowstyle="->", color=COL["unstructured"], lw=1))
 fig.tight_layout()
 fig.savefig(os.path.join(IMG, "gtsrb_accuracy_vs_latency.png"), dpi=150)
 print("wrote images/gtsrb_accuracy_vs_latency.png")

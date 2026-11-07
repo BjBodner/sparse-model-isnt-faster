@@ -1,0 +1,21 @@
+{
+  "cpu": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+  "logical_cores_available": 16,
+  "os": "Windows 11",
+  "python": "3.12.10",
+  "numpy": "2.4.6",
+  "scipy": "1.18.0",
+  "torch": "2.14.1+cpu",
+  "mkl": true,
+  "mkldnn": true
+}
+masked 50%                   (removed 50.0% of weights):  74.54 ms vs dense 71.31 ms -> 0.96x [95% CI 0.91, 1.02]
+masked 80%                   (removed 80.0% of weights):  68.02 ms vs dense 63.86 ms -> 0.94x [95% CI 0.90, 1.00]
+masked 90%                   (removed 90.0% of weights):  72.68 ms vs dense 73.16 ms -> 1.01x [95% CI 0.96, 1.06]
+masked 95%                   (removed 95.0% of weights):  67.97 ms vs dense 65.63 ms -> 0.97x [95% CI 0.93, 1.02]
+masked 98%                   (removed 98.0% of weights):  68.68 ms vs dense 66.39 ms -> 0.97x [95% CI 0.92, 1.02]
+structured 25% of filters    (removed 24.6% of weights):  64.17 ms vs dense 76.38 ms -> 1.19x [95% CI 1.09, 1.25]
+structured 50% of filters    (removed 49.1% of weights):  51.86 ms vs dense 78.47 ms -> 1.51x [95% CI 1.33, 1.62]
+structured 75% of filters    (removed 73.7% of weights):  29.34 ms vs dense 68.86 ms -> 2.35x [95% CI 2.08, 2.59]
+structured 90% of filters    (removed 88.4% of weights):  19.89 ms vs dense 69.20 ms -> 3.48x [95% CI 3.27, 3.76]
+RESNET_LATENCY_DONE

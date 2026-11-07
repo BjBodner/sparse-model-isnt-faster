@@ -1,0 +1,129 @@
+{
+ "seed": 1,
+ "epochs": 20,
+ "ft_epochs": 3,
+ "quick": false,
+ "torch": "2.7.1+cu118",
+ "device": "GeForce GTX 1650 Ti with Max-Q Design",
+ "dataset": "GTSRB (official zips, full images resized to 32x32)",
+ "rows": [
+  {
+   "method": "control",
+   "level": 0.0,
+   "removed": 0.0,
+   "acc_before_ft": 0.977513855898654,
+   "acc": 0.9785431512272368,
+   "widths": null
+  },
+  {
+   "method": "unstructured",
+   "level": 0.5,
+   "removed": 0.5,
+   "acc_before_ft": 0.9665874901029295,
+   "acc": 0.9783056215360253,
+   "widths": null
+  },
+  {
+   "method": "unstructured",
+   "level": 0.8,
+   "removed": 0.8000000536612729,
+   "acc_before_ft": 0.1632620744259699,
+   "acc": 0.9765637371338084,
+   "widths": null
+  },
+  {
+   "method": "unstructured",
+   "level": 0.9,
+   "removed": 0.899999982112909,
+   "acc_before_ft": 0.03800475059382423,
+   "acc": 0.9711005542359462,
+   "widths": null
+  },
+  {
+   "method": "unstructured",
+   "level": 0.95,
+   "removed": 0.9500000357741819,
+   "acc_before_ft": 0.03800475059382423,
+   "acc": 0.9622327790973871,
+   "widths": null
+  },
+  {
+   "method": "unstructured",
+   "level": 0.98,
+   "removed": 0.9799999964225818,
+   "acc_before_ft": 0.03808392715756136,
+   "acc": 0.7440221694378464,
+   "widths": null
+  },
+  {
+   "method": "structured",
+   "level": 0.25,
+   "removed": 0.2456226711007573,
+   "acc_before_ft": 0.6679334916864608,
+   "acc": 0.9743467933491686,
+   "widths": [
+    48,
+    48,
+    96,
+    96,
+    192,
+    192,
+    384,
+    384
+   ]
+  },
+  {
+   "method": "structured",
+   "level": 0.5,
+   "removed": 0.4912453422015145,
+   "acc_before_ft": 0.15281076801266824,
+   "acc": 0.9726049089469517,
+   "widths": [
+    32,
+    32,
+    64,
+    64,
+    128,
+    128,
+    256,
+    256
+   ]
+  },
+  {
+   "method": "structured",
+   "level": 0.75,
+   "removed": 0.7368680133022718,
+   "acc_before_ft": 0.05938242280285035,
+   "acc": 0.9655581947743468,
+   "widths": [
+    16,
+    16,
+    32,
+    32,
+    64,
+    64,
+    128,
+    128
+   ]
+  },
+  {
+   "method": "structured",
+   "level": 0.9,
+   "removed": 0.884251918927118,
+   "acc_before_ft": 0.057007125890736345,
+   "acc": 0.9613618368962787,
+   "widths": [
+    6,
+    6,
+    13,
+    13,
+    26,
+    26,
+    51,
+    51
+   ]
+  }
+ ],
+ "dense_acc": 0.977513855898654,
+ "train_s": 779.7777307033539
+}

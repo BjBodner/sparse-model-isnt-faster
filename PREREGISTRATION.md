@@ -59,4 +59,27 @@ on the test set. 3 seeds. Training on the GPU (GTX 1650 Ti); latency on the lapt
 Outcomes are appended below after the full run, without editing the predictions.
 
 ## Outcomes
-(pending full run)
+
+### GTSRB accuracy (3 seeds, `results/11_gtsrb_summary.txt`), appended 2026-11-06 23:10
+- G1 HELD: dense 97.82% +- 0.06%.
+- G2 HELD: control 97.79% (-0.03 vs dense).
+- G3 FAILED (both halves): unstructured 90% was -0.62 points vs control (band: within 0.5); 98% was -20.77 (band: 0.5-3 below), a collapse to 77.02%.
+- G4 PARTIAL: structured 50% -0.51 (band: within 0.5, missed by 0.01); 75% -0.75 (HELD, band 0.3-2); 90% -1.60 (HELD, band 1-6).
+- G5 PARTIAL: masked 0.94x-1.01x (HELD); structured 50% 1.51x (HELD, band 1.5-2.1); 75% 2.35x (FAILED, band 2.5-4); 90% 3.48x (FAILED, band 4-9). The residual path keeps its width, so speedups trail the weight reduction.
+- G6 HELD: the first structured level at >= 2x (75% of filters, 2.35x) loses 0.75 points vs the control (<= 1).
+
+### Laptop field checks (`results/05_field_checks.txt`, `results/blog_walkthrough_06.txt`), run 2026-11-06 23:34-23:44
+Runs started under `tools/run_when_quiet.py` after the fewer-flops launcher ended; the quiet threshold was raised from 10% to 25% because the idle baseline (OneDrive sync, screensaver, apps) stayed at 18-21%. Median background load: 19.4%, 23.3%, 20.3% (all under the 25% flag).
+- A1 HELD: hooks on 0.19x [0.17, 0.21] (section 6 of the article's code: 0.21x [0.19, 0.25]).
+- A2 HELD: 18.9 -> 37.8 MB.
+- A3 HELD: after prune.remove 0.98x [0.85, 1.06], size 18.9 MB (section 6: 1.14x [0.89, 1.45], interval includes 1.0x).
+- C1 HELD: MLP = 57% of the layer's time.
+- C2 HELD: 90% structured MLP 26.96x; whole layer 2.18x [1.93, 2.36].
+- C3 HELD: measured 2.18x vs Amdahl 2.20x.
+- D1 HELD: masks 0.93x-0.97x, all four intervals reach 1.0x.
+- D2 HELD: structured 50% 1.96x, 90% 25.58x.
+- D3 HELD: CSR int64 at 90% 1.07x.
+- D4 HELD (far beyond the band): int32 vs int64 CSR at 90% 2.44x vs 1.07x; at 99% 34.60x vs 14.64x.
+- D5 FAILED: int8 dynamic quantization 1.13x [1.04, 1.22] (band 1.3x-3x); file 4.7 MB vs 18.9 MB.
+- D6 HELD: int32 CSR at 50% 0.59x.
+- D7 HELD: int32 CSR at 70% 0.88x.

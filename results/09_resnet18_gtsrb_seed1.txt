@@ -1,0 +1,19 @@
+device cuda (GeForce GTX 1650 Ti with Max-Q Design) | GTSRB train (26640, 3, 32, 32) test (12630, 3, 32, 32) | seed 1
+  dense epoch 1/20: test acc 0.3067 (76s)
+  dense epoch 5/20: test acc 0.8933 (225s)
+  dense epoch 10/20: test acc 0.9621 (410s)
+  dense epoch 15/20: test acc 0.9744 (595s)
+  dense epoch 20/20: test acc 0.9775 (780s)
+dense ResNet-18: test acc 0.9775 after 20 epochs (780s), 11.18M conv/linear weights
+sanity: structured prune at 0% vs dense, max |logit diff| = 0.00e+00
+  control      level   0%: removed  0.0% of weights | acc 0.9775 -> 0.9785 after 3-epoch fine-tune
+  unstructured level  50%: removed 50.0% of weights | acc 0.9666 -> 0.9783 after 3-epoch fine-tune
+  unstructured level  80%: removed 80.0% of weights | acc 0.1633 -> 0.9766 after 3-epoch fine-tune
+  unstructured level  90%: removed 90.0% of weights | acc 0.0380 -> 0.9711 after 3-epoch fine-tune
+  unstructured level  95%: removed 95.0% of weights | acc 0.0380 -> 0.9622 after 3-epoch fine-tune
+  unstructured level  98%: removed 98.0% of weights | acc 0.0381 -> 0.7440 after 3-epoch fine-tune
+  structured   level  25%: removed 24.6% of weights | acc 0.6679 -> 0.9743 after 3-epoch fine-tune
+  structured   level  50%: removed 49.1% of weights | acc 0.1528 -> 0.9726 after 3-epoch fine-tune
+  structured   level  75%: removed 73.7% of weights | acc 0.0594 -> 0.9656 after 3-epoch fine-tune
+  structured   level  90%: removed 88.4% of weights | acc 0.0570 -> 0.9614 after 3-epoch fine-tune
+wrote results/resnet18_gtsrb_seed1.json

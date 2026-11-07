@@ -1,0 +1,58 @@
+{
+  "cpu": "Intel(R) Core(TM) i7-10870H CPU @ 2.20GHz",
+  "logical_cores_available": 16,
+  "os": "Windows 11",
+  "python": "3.12.10",
+  "numpy": "2.4.6",
+  "scipy": "1.18.0",
+  "torch": "2.14.1+cpu",
+  "mkl": true,
+  "mkldnn": true,
+  "priority_raised": true,
+  "machine_load_at_start": "18%"
+}
+
+=== A. torch.nn.utils.prune at 90% sparsity (MLP block, batch 1, 1 thread) ===
+  state_dict keys of a pruned Linear: ['bias', 'weight_mask', 'weight_orig']
+  saved size: dense 18.9 MB | pruned (hooks on) 37.8 MB | after prune.remove 18.9 MB
+  weights that are exactly zero after prune.remove: 90.0%
+  pruned, hooks on (as the tutorial leaves it)  39.737 ms (dense 7.574)  speedup  0.19x  [95% CI 0.17, 0.21]
+  pruned, after prune.remove()                  10.199 ms (dense 10.021)  speedup  0.98x  [95% CI 0.85, 1.06]
+
+=== B. What each format stores for the MLP's two weight matrices ===
+  dense float32: 18.9 MB  (4 bytes per weight, zeros included)
+  CSR break-even for SIZE: int64 indices at 66.7% sparsity (12 bytes per kept weight), int32 indices at 50.0% (8 bytes)
+  sparsity  mask (raw)  mask+gzip  CSR int64  CSR int32
+       50%     18.9 MB    10.7 MB    28.3 MB    18.9 MB
+       70%     18.9 MB     7.3 MB    17.0 MB    11.3 MB
+       90%     18.9 MB     3.6 MB     5.7 MB     3.8 MB
+       99%     18.9 MB     1.6 MB     0.6 MB     0.4 MB
+
+=== C. One GPT-2-small layer, one new token, 128-token cache (1 thread) ===
+  dense layer 12.369 ms, its MLP alone 6.995 ms -> MLP = 57% of the layer's time
+  MLP pruned 50% (structured): MLP 1.81x faster, whole layer 1.37x [95% CI 1.27, 1.57]  (Amdahl predicts 1.34x)
+  MLP pruned 90% (structured): MLP 26.96x faster, whole layer 2.18x [95% CI 1.93, 2.36]  (Amdahl predicts 2.20x)
+  full GPT-2 small: MLP weights 56.6M of 123.5M read per token (46%); the 38.6M-weight output layer reads every token too
+  -> if per-token time tracks bytes read, deleting the MLPs ENTIRELY caps the speedup at 1.85x (estimate, not timed)
+
+=== D. Second machine: MLP block, batch 1, 1 thread ===
+  mask 50%                                       7.508 ms (dense 7.018)  speedup  0.93x  [95% CI 0.87, 1.06]
+  mask 90%                                       7.933 ms (dense 7.371)  speedup  0.93x  [95% CI 0.84, 1.00]
+  mask 99%                                       7.412 ms (dense 6.936)  speedup  0.94x  [95% CI 0.86, 1.06]
+  2:4 mask 50%                                   7.506 ms (dense 7.294)  speedup  0.97x  [95% CI 0.89, 1.06]
+  CSR int64 indices 50%                         30.092 ms (dense 7.321)  speedup  0.24x  [95% CI 0.22, 0.26]
+  CSR int32 indices 50%                         14.882 ms (dense 8.756)  speedup  0.59x  [95% CI 0.55, 0.65]
+  CSR int64 indices 70%                         19.523 ms (dense 7.821)  speedup  0.40x  [95% CI 0.35, 0.48]
+  CSR int32 indices 70%                          8.589 ms (dense 7.515)  speedup  0.88x  [95% CI 0.80, 0.97]
+  CSR int64 indices 90%                          6.794 ms (dense 7.256)  speedup  1.07x  [95% CI 0.95, 1.18]
+  CSR int32 indices 90%                          2.777 ms (dense 6.763)  speedup  2.44x  [95% CI 2.21, 2.74]
+  CSR int64 indices 99%                          0.508 ms (dense 7.436)  speedup 14.64x  [95% CI 13.32, 16.02]
+  CSR int32 indices 99%                          0.223 ms (dense 7.711)  speedup 34.60x  [95% CI 29.16, 41.57]
+  structured 50%                                 3.855 ms (dense 7.553)  speedup  1.96x  [95% CI 1.73, 2.15]
+  structured 90%                                 0.282 ms (dense 7.216)  speedup 25.58x  [95% CI 22.59, 26.95]
+  structured 99%                                 0.054 ms (dense 6.750)  speedup 124.96x  [95% CI 117.75, 135.47]
+  int8 dynamic quantization (no pruning)         6.447 ms (dense 7.281)  speedup  1.13x  [95% CI 1.04, 1.22]
+  int8 saved size: 4.7 MB vs fp32 18.9 MB
+
+machine load at end: 16% | runtime 127 s
+FIELD_CHECKS_DONE
