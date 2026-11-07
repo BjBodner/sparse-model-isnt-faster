@@ -45,8 +45,11 @@ python code/11_gtsrb_summary.py  > results/11_gtsrb_summary.txt
 python code/06_quoted_numbers.py > results/06_quoted_numbers.txt # every summary number, from JSON
 ```
 
-Time on an otherwise idle machine, one timing script at a time (`tools/run_when_quiet.py` waits for
-< 10% background CPU load and flags runs where other jobs interfered).
+Time on a quiet machine, one timing script at a time. `tools/run_when_quiet.py` waits until the
+background CPU load stays under a threshold and logs each run's median background load. The published
+laptop runs used a 25% threshold and ran at 19% to 23% background load from light services such as
+cloud sync (`results/laptop_timing_conditions.txt`); paired, interleaved timing absorbs that kind of noise.
+Exact laptop package versions are in `requirements-lock.txt`.
 
 ## Data
 

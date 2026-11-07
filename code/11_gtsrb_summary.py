@@ -98,7 +98,7 @@ a2.minorticks_off()
 a2.set_xlim(0.85, 4.3)
 a2.set_xlabel("CPU speedup vs unpruned, batch 1, 1 thread (log scale)")
 a2.set_ylabel("Test accuracy (%)")
-a2.set_title("What pruning buys you (up and to the RIGHT is better)", fontsize=11)
+a2.set_title("What pruning buys you (up and to the right is better)", fontsize=11)
 a2.grid(True, which="both", lw=0.6)
 a2.legend(fontsize=9, loc="upper right")
 YLO, YHI = 95.0, 98.6                  # zoomed: the interesting gaps are tenths of a point

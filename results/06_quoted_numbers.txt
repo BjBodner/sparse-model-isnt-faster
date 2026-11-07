@@ -48,3 +48,6 @@ latency b=1 structured (smaller dense)         target 90% (removed 92%): 19x
 latency b=1 unstructured mask (dense kernel)   target 99% (removed 99%): 1x
 latency b=1 unstructured CSR                   target 99% (removed 99%): 12x
 latency b=1 structured (smaller dense)         target 99% (removed 99%): 41x
+
+=== Laptop timing runs ===
+background CPU load during the 3 timing runs: 19% to 23% (medians)

@@ -1,0 +1,9 @@
+# Laptop CPU environment used for 05, 10 and walkthrough section 6 (Python 3.12.10, Windows 11)
+torch==2.14.1+cpu
+torchvision==0.29.1+cpu
+numpy==2.4.6
+scipy==1.18.0
+matplotlib==3.11.0
+threadpoolctl==3.6.0
+psutil==7.2.2
+pillow==12.2.0

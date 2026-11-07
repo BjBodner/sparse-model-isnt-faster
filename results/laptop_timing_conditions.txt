@@ -1,0 +1,9 @@
+# Laptop timing conditions: lines from logs/run_when_quiet.log for the published runs (2026-11-06)
+2026-11-06 23:32:37 launcher start pid 12068; defer=['venvs[\\\\/]fewer-flops.*run_when_quiet', 'code.09_resnet18_gtsrb\\.py']; max background 25.0%
+2026-11-06 23:34:48 start results/05_field_checks.txt <- code/05_field_checks.py
+2026-11-06 23:37:14 done results/05_field_checks.txt: exit 0, median background 19.4% -> VALID
+2026-11-06 23:39:16 start results/blog_walkthrough_06.txt <- tools/run_sections.py 1 2 3 6 --pin 1
+2026-11-06 23:39:41 done results/blog_walkthrough_06.txt: exit 0, median background 23.3% -> VALID
+2026-11-06 23:41:53 start results/10_resnet_latency.txt <- code/10_resnet_latency.py
+2026-11-06 23:43:54 done results/10_resnet_latency.txt: exit 0, median background 20.3% -> VALID
+2026-11-06 23:43:54 ALL_STEPS_DONE

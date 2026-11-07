@@ -101,3 +101,12 @@ for r in acc["latency"]:
     if r["batch"] == 1 and r["target"] in (0.9, 0.99):
         print(f"latency b=1 {r['label']:34s} target {r['target']:.0%} (removed {r['removed']:.0%}): "
               f"{r['speedup']:.0f}x")
+
+# ------------------------------------------------------------------ laptop timing conditions
+import re as _re
+cond = os.path.join(RES, "laptop_timing_conditions.txt")
+if os.path.exists(cond):
+    meds = [float(m) for m in _re.findall(r"median background ([\d.]+)%", open(cond, encoding="utf-8").read())]
+    if meds:
+        print(f"\n=== Laptop timing runs ===\nbackground CPU load during the {len(meds)} timing runs: "
+              f"{min(meds):.0f}% to {max(meds):.0f}% (medians)")
